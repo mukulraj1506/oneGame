@@ -6,6 +6,8 @@ import { theme } from '@/constants/theme';
 interface LogoProps {
   size?: 'small' | 'medium' | 'large';
   variant?: 'light' | 'dark';
+  /** When true, circle and text are side-by-side (e.g. for header). Default is vertical stack. */
+  horizontal?: boolean;
 }
 
 const sizeMap = {
@@ -14,19 +16,27 @@ const sizeMap = {
   large: { container: 100, text: 42 },
 };
 
+const headerSizeMap = {
+  small: { container: 28, text: 16 },
+  medium: { container: 36, text: 20 },
+  large: { container: 44, text: 24 },
+};
+
 /**
  * oneGame logo component.
  * Logo asset source: constants/theme.ts → LOGO_SOURCE_URL (replace when final asset is ready).
  */
-export function Logo({ size = 'medium', variant = 'light' }: LogoProps) {
-  const { container: ballSize, text: fontSize } = sizeMap[size];
+export function Logo({ size = 'medium', variant = 'light', horizontal = false }: LogoProps) {
+  const sizeConfig = horizontal ? headerSizeMap[size] : sizeMap[size];
+  const { container: ballSize, text: fontSize } = sizeConfig;
   const isDark = variant === 'dark';
 
   return (
-    <View style={styles.wrapper}>
+    <View style={[styles.wrapper, horizontal && styles.wrapperHorizontal]}>
       <View
         style={[
           styles.ball,
+          horizontal && styles.ballHorizontal,
           {
             width: ballSize,
             height: ballSize,
@@ -55,8 +65,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  wrapperHorizontal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.sm,
+  },
   ball: {
     marginBottom: theme.spacing.sm,
+  },
+  ballHorizontal: {
+    marginBottom: 0,
   },
   text: {
     fontWeight: '800',
