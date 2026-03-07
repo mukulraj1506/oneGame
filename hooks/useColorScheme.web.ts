@@ -1,21 +1,17 @@
+import { useColorSchemeContext } from '@/context/ColorSchemeContext';
 import { useEffect, useState } from 'react';
-import { useColorScheme as useRNColorScheme } from 'react-native';
 
 /**
- * Support static rendering on web: color scheme is available after hydration.
+ * Web: avoid hydration mismatch by returning a stable value until hydrated, then context.
  */
-export function useColorScheme() {
+export function useColorScheme(): 'light' | 'dark' {
   const [hasHydrated, setHasHydrated] = useState(false);
+  const { colorScheme } = useColorSchemeContext();
 
   useEffect(() => {
     setHasHydrated(true);
   }, []);
 
-  const colorScheme = useRNColorScheme();
-
-  if (hasHydrated) {
-    return colorScheme;
-  }
-
-  return 'light';
+  if (!hasHydrated) return 'light';
+  return colorScheme;
 }

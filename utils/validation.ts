@@ -49,3 +49,42 @@ export function validateFullName(value: string): string | null {
   if (trimmed.length < FULL_NAME_MIN_LENGTH) return `Name must be at least ${FULL_NAME_MIN_LENGTH} characters`;
   return null;
 }
+
+/** Event form validation – matches backend (sport/location non-blank, vacancy ≥ 1). */
+
+export function validateEventSport(value: string): string | null {
+  if (!value?.trim()) return 'Select a sport';
+  return null;
+}
+
+export function validateEventLocation(value: string): string | null {
+  const trimmed = value?.trim() ?? '';
+  if (trimmed.length === 0) return 'Enter venue or location';
+  return null;
+}
+
+export function validateEventVacancy(value: string | number): string | null {
+  const n = typeof value === 'string' ? parseInt(value, 10) : value;
+  if (Number.isNaN(n)) return 'Enter number of spots';
+  if (n < 1) return 'At least 1 spot required';
+  return null;
+}
+
+const EVENT_TITLE_MAX_LENGTH = 80;
+
+export function validateEventTitle(value: string): string | null {
+  const trimmed = value?.trim() ?? '';
+  if (trimmed.length === 0) return 'Enter an event title';
+  if (trimmed.length > EVENT_TITLE_MAX_LENGTH)
+    return `Title must be ${EVENT_TITLE_MAX_LENGTH} characters or less`;
+  return null;
+}
+
+/**
+ * Validates event date/time: must be in the future.
+ * Returns error message or null if valid.
+ */
+export function validateEventDateTime(date: Date): string | null {
+  if (date.getTime() <= Date.now()) return 'Date & time must be in the future';
+  return null;
+}

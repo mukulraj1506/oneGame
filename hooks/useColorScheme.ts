@@ -1,9 +1,9 @@
-import { defaultColorScheme } from '@/constants/theme';
+import { useColorSchemeContext } from '@/context/ColorSchemeContext';
 
 /**
- * Returns the app color scheme. Uses defaultColorScheme from theme (single source).
- * Change constants/theme.ts → defaultColorScheme to switch app default.
+ * Returns the app color scheme. Can be changed via Profile theme toggle.
  */
 export function useColorScheme(): 'light' | 'dark' {
-  return defaultColorScheme;
+  const { colorScheme } = useColorSchemeContext();
+  return colorScheme;
 }
